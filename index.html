@@ -206,6 +206,92 @@
               <p class="eyebrow">System design</p>
               <h2>How context moves through the workflow</h2>
             </div>
+            <div class="solution-board" aria-label="Solution architecture diagram">
+              <div class="architecture-zone external-zone">
+                <span class="zone-label">External systems</span>
+                <article class="diagram-node source-node">
+                  <strong>Support channels</strong>
+                  <small>Zendesk, Intercom, email</small>
+                </article>
+                <article class="diagram-node source-node">
+                  <strong>CRM / customer data</strong>
+                  <small>Account tier, owner, SLA</small>
+                </article>
+              </div>
+
+              <div class="connector horizontal">Ticket payload</div>
+
+              <div class="architecture-zone app-zone">
+                <span class="zone-label">Zaigo operating console</span>
+                <article class="diagram-node ui-node">
+                  <strong>SupportOps UI</strong>
+                  <small>Queue, workbench, traces, review</small>
+                </article>
+              </div>
+
+              <div class="connector horizontal">API request</div>
+
+              <div class="architecture-zone backend-zone">
+                <span class="zone-label">Python agent backend</span>
+                <article class="diagram-node api-node">
+                  <strong>FastAPI gateway</strong>
+                  <small>Auth, schema validation, webhooks</small>
+                </article>
+                <div class="connector vertical">orchestrates</div>
+                <div class="agent-orchestration">
+                  <article class="diagram-node agent-node">
+                    <strong>Triage</strong>
+                    <small>category, severity, route</small>
+                  </article>
+                  <article class="diagram-node agent-node">
+                    <strong>Resolution</strong>
+                    <small>retrieval, drafted reply</small>
+                  </article>
+                  <article class="diagram-node agent-node">
+                    <strong>Review</strong>
+                    <small>safety, source quality</small>
+                  </article>
+                  <article class="diagram-node agent-node">
+                    <strong>Escalation</strong>
+                    <small>owner, SLA, briefing</small>
+                  </article>
+                </div>
+              </div>
+
+              <div class="connector horizontal">Tools + storage</div>
+
+              <div class="architecture-zone governance-zone">
+                <span class="zone-label">Knowledge, governance and analytics</span>
+                <article class="diagram-node data-node">
+                  <strong>Approved knowledge</strong>
+                  <small>Docs, bugs, policies, citations</small>
+                </article>
+                <article class="diagram-node data-node">
+                  <strong>Supabase / Postgres</strong>
+                  <small>Tickets, traces, sources, operators</small>
+                </article>
+                <article class="diagram-node data-node">
+                  <strong>Eval harness</strong>
+                  <small>Golden cases, routing checks</small>
+                </article>
+              </div>
+
+              <div class="architecture-zone outcome-zone">
+                <span class="zone-label">Business outputs</span>
+                <article class="diagram-node outcome-node">
+                  <strong>Customer response</strong>
+                  <small>Approved, sourced answer</small>
+                </article>
+                <article class="diagram-node outcome-node">
+                  <strong>Human escalation</strong>
+                  <small>Specialist briefing and SLA</small>
+                </article>
+                <article class="diagram-node outcome-node">
+                  <strong>Management metrics</strong>
+                  <small>Deflection, risk, QA quality</small>
+                </article>
+              </div>
+            </div>
             <div class="flow">
               <article><span>1</span><strong>Ticket intake</strong><p>CRM, support inbox or Zendesk webhook.</p></article>
               <article><span>2</span><strong>Triage Agent</strong><p>Category, severity, routing and confidence.</p></article>
