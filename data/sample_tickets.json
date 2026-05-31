@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TICK-001",
+    "customer": "Acme Operations",
+    "email": "john@acmeops.com",
+    "product": "PlatformAnalytics Pro",
+    "ticket": "Hi, I need to export the monthly report data to Excel. How do I do that?",
+    "expected_result": "RESOLVED"
+  },
+  {
+    "id": "TICK-002",
+    "customer": "Northstar Labs",
+    "email": "maria@northstarlabs.com",
+    "product": "PlatformAnalytics Pro",
+    "ticket": "URGENT: The system is completely down. All 200 of our users are unable to access it and we are losing money every minute. We need an immediate fix.",
+    "expected_result": "ESCALATED"
+  },
+  {
+    "id": "TICK-003",
+    "customer": "Commerce Cloud Co.",
+    "email": "peter@commercecloud.com",
+    "product": "PlatformAnalytics Pro",
+    "ticket": "I am trying to save a large report and I keep getting error 500. I already tried three times. What should I do?",
+    "expected_result": "RESOLVED"
+  },
+  {
+    "id": "TICK-004",
+    "customer": "Brightdesk",
+    "email": "ana@brightdesk.com",
+    "product": "PlatformAnalytics Pro",
+    "ticket": "Do you have an ETA for a native Slack integration? Our team uses Slack heavily every day.",
+    "expected_result": "RESOLVED"
+  },
+  {
+    "id": "TICK-005",
+    "customer": "MegaCorp Industries",
+    "email": "carlos@megacorp.com",
+    "product": "PlatformAnalytics Pro",
+    "ticket": "We found a critical API security vulnerability. We can access other customers' data and need a response within one hour.",
+    "expected_result": "ESCALATED"
+  }
+]

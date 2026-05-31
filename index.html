@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zaigo Mockup | SupportOps AI Console</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="device-indicator" aria-live="polite">
+      <span id="device-icon">PC</span>
+      <strong id="device-label">Desktop</strong>
+      <small id="device-size">-- px</small>
+    </div>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Zaigo implementation mockup</p>
+          <h1>SupportOps AI Console</h1>
+          <p class="hero-copy">
+            A multi-agent operating layer for SaaS support teams: classify every ticket, resolve safe cases, escalate risky work and keep a traceable delivery record.
+          </p>
+        </div>
+        <div class="client-chip">
+          <span>Client</span>
+          <strong>Nimbus Analytics</strong>
+          <small>B2B SaaS - 14-day pilot</small>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Product sections">
+        <button class="tab active" data-view="overview">Overview</button>
+        <button class="tab" data-view="queue">Ticket Queue</button>
+        <button class="tab" data-view="workbench">Agent Workbench</button>
+        <button class="tab" data-view="agent-demo">Agent Demo</button>
+        <button class="tab" data-view="architecture">Architecture</button>
+        <button class="tab" data-view="backend">Backend</button>
+        <button class="tab" data-view="executive-review">Executive Review</button>
+        <button class="tab" data-view="delivery">Delivery Plan</button>
+      </nav>
+
+      <section class="view active" id="view-overview">
+        <div class="metric-grid" id="metric-grid"></div>
+        <div class="overview-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Operations</p>
+              <h2>Queue health</h2>
+            </div>
+            <div class="bar-list" id="category-bars"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">People</p>
+              <h2>Support operators</h2>
+            </div>
+            <div class="operator-list" id="operator-list"></div>
+          </section>
+          <section class="panel wide-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Live system</p>
+              <h2>Recent automation decisions</h2>
+            </div>
+            <div class="activity-feed" id="activity-feed"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-queue">
+        <div class="queue-layout">
+          <aside class="panel filter-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Controls</p>
+              <h2>Filter queue</h2>
+            </div>
+            <label>
+              Search
+              <input id="search-input" type="search" placeholder="Customer, subject, owner">
+            </label>
+            <label>
+              Category
+              <select id="category-filter">
+                <option value="all">All categories</option>
+                <option value="QUESTION">Question</option>
+                <option value="BUG">Bug</option>
+                <option value="FEATURE">Feature</option>
+                <option value="URGENT">Urgent</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="RESOLVED">Resolved</option>
+                <option value="ESCALATED">Escalated</option>
+                <option value="IN_REVIEW">In review</option>
+              </select>
+            </label>
+            <button class="primary-action" id="clear-filters">Clear filters</button>
+          </aside>
+
+          <section class="panel queue-panel">
+            <div class="panel-heading row-heading">
+              <div>
+                <p class="eyebrow">Queue</p>
+                <h2>20 active tickets</h2>
+              </div>
+              <span id="visible-count"></span>
+            </div>
+            <div class="ticket-table" id="ticket-table"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-workbench">
+        <div class="workbench-layout">
+          <section class="panel intake-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Simulation</p>
+              <h2>Run a ticket through the agents</h2>
+            </div>
+            <label>
+              Customer
+              <input id="custom-customer" value="Atlas Finance">
+            </label>
+            <label>
+              Ticket text
+              <textarea id="custom-ticket" rows="7">We are seeing error 500 when saving a large compliance report. This is blocking our month-end close.</textarea>
+            </label>
+            <button class="primary-action" id="run-custom-ticket">Run agents</button>
+            <div class="template-actions">
+              <button data-template="outage">Outage</button>
+              <button data-template="security">Security</button>
+              <button data-template="question">How-to</button>
+            </div>
+          </section>
+
+          <section class="panel result-panel">
+            <div class="detail-header">
+              <div>
+                <p class="eyebrow" id="selected-customer">Customer</p>
+                <h2 id="selected-title">Ticket</h2>
+              </div>
+              <span class="status-pill" id="selected-status">RESOLVED</span>
+            </div>
+            <p class="ticket-text" id="selected-ticket"></p>
+            <div class="agent-cards" id="agent-cards"></div>
+            <div class="output-grid">
+              <section class="subpanel">
+                <h3>Customer response</h3>
+                <p id="customer-response"></p>
+              </section>
+              <section class="subpanel">
+                <h3>Escalation briefing</h3>
+                <p id="escalation-briefing"></p>
+              </section>
+            </div>
+          </section>
+
+          <section class="panel trace-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Agent activity</p>
+              <h2>Trace log</h2>
+            </div>
+            <div class="agent-chat" id="agent-chat"></div>
+            <pre id="trace-output"></pre>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-agent-demo">
+        <div class="agent-demo-layout">
+          <section class="panel wide-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Agent demonstration</p>
+              <h2>What each agent does in the current ticket</h2>
+            </div>
+            <div class="agent-demo-grid" id="agent-demo-grid"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Operating model</p>
+              <h2>Agent contract</h2>
+            </div>
+            <div class="contract-list" id="agent-contract-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Zaigo lens</p>
+              <h2>Why this matters</h2>
+            </div>
+            <ul class="check-list">
+              <li><strong>Business first:</strong> automation starts from the support pain, not from a model demo.</li>
+              <li><strong>Traceable delivery:</strong> every decision has a visible reason and owner.</li>
+              <li><strong>Human control:</strong> risky work is escalated with context instead of being guessed by AI.</li>
+              <li><strong>Production path:</strong> the same workflow can move behind an API, evals and database storage.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-architecture">
+        <div class="architecture-layout">
+          <section class="panel wide-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">System design</p>
+              <h2>How context moves through the workflow</h2>
+            </div>
+            <div class="flow">
+              <article><span>1</span><strong>Ticket intake</strong><p>CRM, support inbox or Zendesk webhook.</p></article>
+              <article><span>2</span><strong>Triage Agent</strong><p>Category, severity, routing and confidence.</p></article>
+              <article><span>3</span><strong>Knowledge tool</strong><p>Approved support articles and known bugs.</p></article>
+              <article><span>4</span><strong>Review Agent</strong><p>Quality gate before customer delivery.</p></article>
+              <article><span>5</span><strong>Human escalation</strong><p>Specialist briefing, SLA and next action.</p></article>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Agent anatomy</p>
+              <h2>Why this is not just a prompt</h2>
+            </div>
+            <ul class="check-list">
+              <li><strong>Identity:</strong> fixed role, goal and boundaries.</li>
+              <li><strong>Memory:</strong> approved knowledge base and ticket history.</li>
+              <li><strong>Context:</strong> structured output passed between agents.</li>
+              <li><strong>Action:</strong> tools search, draft and route work.</li>
+              <li><strong>Orchestration:</strong> the workflow decides what runs next.</li>
+            </ul>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Production path</p>
+              <h2>What engineers would build next</h2>
+            </div>
+            <ul class="check-list">
+              <li>Zendesk or Intercom integration.</li>
+              <li>Vector search over approved articles.</li>
+              <li>Trace storage for QA and audits.</li>
+              <li>Human approval for critical categories.</li>
+              <li>Analytics by deflection, SLA and escalation reason.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-backend">
+        <div class="architecture-layout">
+          <section class="panel wide-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Production backend</p>
+              <h2>How this becomes a real Python agent system</h2>
+            </div>
+            <div class="flow">
+              <article><span>1</span><strong>FastAPI</strong><p>Receives tickets from the frontend, Zendesk, Intercom or a CRM webhook.</p></article>
+              <article><span>2</span><strong>Orchestrator</strong><p>Runs triage, resolution, review and escalation agents in sequence.</p></article>
+              <article><span>3</span><strong>Tools</strong><p>Search knowledge, draft response, prepare escalation and call external APIs.</p></article>
+              <article><span>4</span><strong>Supabase</strong><p>Stores tickets, traces, operators, sources and realtime queue updates.</p></article>
+              <article><span>5</span><strong>Evals</strong><p>Golden test cases verify classification, routing and escalation behavior.</p></article>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">API contract</p>
+              <h2>Endpoints in the repo</h2>
+            </div>
+            <ul class="check-list">
+              <li><strong>GET /health</strong> service status.</li>
+              <li><strong>POST /tickets/process</strong> run agents for one ticket.</li>
+              <li><strong>GET /tickets</strong> list processed tickets.</li>
+              <li><strong>GET /tickets/{id}</strong> inspect one trace.</li>
+            </ul>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Deployment</p>
+              <h2>Realistic hosting path</h2>
+            </div>
+            <ul class="check-list">
+              <li>Frontend on Vercel or GitHub Pages.</li>
+              <li>Python API on Render, Railway, Fly.io or AWS.</li>
+              <li>Supabase for Postgres, auth and realtime.</li>
+              <li>OpenAI or Anthropic API for LLM reasoning.</li>
+              <li>Cursor for fast implementation and iteration.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-executive-review">
+        <div class="loom-layout">
+          <section class="panel wide-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Stakeholder review</p>
+              <h2>Implementation readiness walkthrough</h2>
+            </div>
+            <div class="guide-steps">
+              <article>
+                <span>1</span>
+                <strong>Business context</strong>
+                <p>Nimbus support has repetitive requests, urgent incidents mixed with low-risk work and inconsistent escalation context.</p>
+                <small>Outcome: align automation to operational pain before introducing models.</small>
+              </article>
+              <article>
+                <span>2</span>
+                <strong>Operating console</strong>
+                <p>The console gives support leaders a live view of queue health, deflection, escalations and critical SLA risk.</p>
+                <small>Outcome: make the workflow inspectable before opening individual tickets.</small>
+              </article>
+              <article>
+                <span>3</span>
+                <strong>Agent workflow</strong>
+                <p>Safe cases move through resolution and review. Critical or unsupported cases become structured human escalations.</p>
+                <small>Outcome: automate low-risk work while protecting high-risk decisions.</small>
+              </article>
+              <article>
+                <span>4</span>
+                <strong>Architecture</strong>
+                <p>The frontend is the operating layer. Production agent logic belongs behind a Python API with trace storage and evals.</p>
+                <small>Outcome: separate stakeholder visibility from backend execution.</small>
+              </article>
+              <article>
+                <span>5</span>
+                <strong>Zaigo delivery</strong>
+                <p>The delivery path moves from discovery to bounded pilot, then to integrations, monitoring and production hardening.</p>
+                <small>Outcome: show a practical path from prototype to measurable implementation.</small>
+              </article>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Review criteria</p>
+              <h2>What stakeholders should inspect</h2>
+            </div>
+            <ul class="check-list">
+              <li>Which ticket classes are safe to automate.</li>
+              <li>Where human approval is still required.</li>
+              <li>Whether trace quality is enough for QA and audits.</li>
+              <li>Which integrations are needed for the pilot.</li>
+            </ul>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Implementation stance</p>
+              <h2>Zaigo fit</h2>
+            </div>
+            <p class="guide-note">
+              Zaigo's value here is turning an ambiguous operational workflow into a practical AI implementation: scoped, inspectable, measurable and ready for an engineering pod to productionize.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-delivery">
+        <div class="delivery-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Discovery</p>
+              <h2>What I would align with the client</h2>
+            </div>
+            <ul class="check-list">
+              <li>Which ticket classes are safe to automate.</li>
+              <li>Which systems hold approved answers.</li>
+              <li>What requires human approval.</li>
+              <li>How success is measured after 14 days.</li>
+            </ul>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Pod execution</p>
+              <h2>Engineering handoff</h2>
+            </div>
+            <ul class="check-list">
+              <li>Implement webhook intake and ticket schema.</li>
+              <li>Build retrieval layer and source citations.</li>
+              <li>Create agent contracts and eval set.</li>
+              <li>Ship dashboard and trace review.</li>
+            </ul>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Pilot metrics</p>
+              <h2>How I would prove value</h2>
+            </div>
+            <ul class="check-list">
+              <li>Deflection rate for repetitive tickets.</li>
+              <li>Critical routing time.</li>
+              <li>False automation rate.</li>
+              <li>Engineering time saved per escalation.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

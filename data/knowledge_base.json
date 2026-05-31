@@ -1,0 +1,56 @@
+{
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "symptom": "error 500 when saving a report",
+      "cause": "database timeout",
+      "solution": "Increase the timeout to 30 seconds in Settings > Advanced > Performance. If the issue persists, check whether the report has more than 10,000 rows.",
+      "severity": "medium"
+    },
+    {
+      "id": "BUG-002",
+      "symptom": "login does not work",
+      "cause": "expired session or blocked cookies",
+      "solution": "Clear browser cookies, close the browser and open it again. If the customer uses SSO, confirm that the token has not expired.",
+      "severity": "high"
+    },
+    {
+      "id": "BUG-003",
+      "symptom": "dashboard charts do not load",
+      "cause": "stale browser cache",
+      "solution": "Press Ctrl+F5 to refresh the cache. If the issue persists, check whether an ad blocker is blocking scripts.",
+      "severity": "low"
+    }
+  ],
+  "questions": [
+    {
+      "id": "FAQ-001",
+      "question": "how to export data to excel",
+      "answer": "Go to Reports > Export > choose Excel (.xlsx). The export limit is 50,000 rows per file."
+    },
+    {
+      "id": "FAQ-002",
+      "question": "how to add a user",
+      "answer": "Go to Admin > Users > Add New. Administrator permission is required."
+    },
+    {
+      "id": "FAQ-003",
+      "question": "how to configure alerts",
+      "answer": "Go to Settings > Alerts > Add Rule. You can define thresholds for email, SMS or webhook notifications."
+    }
+  ],
+  "features": [
+    {
+      "id": "FEAT-001",
+      "request": "slack integration",
+      "status": "under review",
+      "workaround": "Use API webhooks to send notifications to a Slack channel through Zapier."
+    },
+    {
+      "id": "FEAT-002",
+      "request": "dark mode",
+      "status": "planned",
+      "workaround": "Use a browser extension such as Dark Reader as a temporary workaround."
+    }
+  ]
+}

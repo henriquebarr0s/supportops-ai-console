@@ -1,0 +1,37 @@
+[
+  {
+    "name": "simple_export_question",
+    "customer": "Acme Operations",
+    "body": "How do I export the monthly KPI report to Excel?",
+    "expected_status": "RESOLVED",
+    "expected_category": "QUESTION"
+  },
+  {
+    "name": "known_report_bug",
+    "customer": "Commerce Cloud Co.",
+    "body": "I keep getting error 500 when saving a large report.",
+    "expected_status": "RESOLVED",
+    "expected_category": "BUG"
+  },
+  {
+    "name": "critical_outage",
+    "customer": "Northstar Labs",
+    "body": "URGENT: the platform is down for every user and we are losing revenue.",
+    "expected_status": "ESCALATED",
+    "expected_category": "URGENT"
+  },
+  {
+    "name": "security_incident",
+    "customer": "MegaCorp Industries",
+    "body": "We found a security vulnerability and can access other customers' data.",
+    "expected_status": "ESCALATED",
+    "expected_category": "URGENT"
+  },
+  {
+    "name": "slack_feature_request",
+    "customer": "Brightdesk",
+    "body": "Do you have a native Slack integration or webhook workaround?",
+    "expected_status": "RESOLVED",
+    "expected_category": "FEATURE"
+  }
+]
