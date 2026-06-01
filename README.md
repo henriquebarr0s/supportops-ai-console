@@ -141,15 +141,4 @@ main.py                 CrewAI orchestrator
 styles.css              Browser demo styling
 ```
 
-## Suggested Loom flow
 
-1. Start with the business problem.
-2. Show `docs/client_brief.md` as the discovery summary.
-3. Open `index.html` and run three tickets: simple question, known bug, critical incident.
-4. Use the `Agent Demo` tab to explain each agent's input, action and output.
-5. Explain the five agent pillars: identity, memory, context, action and orchestration.
-6. Show `demo.py`, `main.py` or `backend/` to prove the mockup maps to implementation.
-7. Use the `Executive Review` tab as client-facing material during the final recording.
-8. Close with tradeoffs and production next steps.
-
-See [docs/loom_script.md](docs/loom_script.md) for a 5-7 minute script.
